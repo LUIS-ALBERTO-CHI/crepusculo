@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05090a">
+<meta name="robots" content="noindex, noimageindex">
+<meta name="referrer" content="no-referrer">
 <title>nuestro crepúsculo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23070a0b'/%3E%3Cpath d='M26 7a14 14 0 1 0 7 24A12 12 0 0 1 26 7z' fill='%23ece7da'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +79,8 @@ button{font:inherit;color:inherit}
   min-height:760px;height:100vh;max-height:950px;padding:76px 8vw 40px;
   display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
   color:var(--hueso);font-family:var(--sans);line-height:1.5;background:#0c2427;
+  /* El velo que oscurece el lado del texto: en horizontal, la izquierda. */
+  --velo-texto:linear-gradient(90deg,rgba(10,16,14,.88) 0%,rgba(12,19,17,.64) 48%,rgba(12,19,17,.17) 100%);
 }
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -88,7 +92,7 @@ button{font:inherit;color:inherit}
   background:
     linear-gradient(0deg,var(--junta) 0,transparent 16%),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.039'/%3E%3C/svg%3E"),
-    linear-gradient(90deg,rgba(10,16,14,.88) 0%,rgba(12,19,17,.64) 48%,rgba(12,19,17,.17) 100%),
+    var(--velo-texto),
     linear-gradient(0deg,rgba(9,14,12,.55),transparent 55%);
 }
 .hero-grain{
@@ -489,8 +493,21 @@ button{font:inherit;color:inherit}
 
 /* ───────────────────────── pantallas pequeñas ───────────────────────── */
 @media (max-width:700px){
-  .hero{min-height:690px;height:92vh;padding-left:7vw}
-  .hero::before{background-position:58% center}
+  /* En vertical la foto no puede llenar la pantalla sin cortar una de las dos caras. Así que se
+     achica hasta que caben las dos, se queda arriba y se funde con el fondo; el texto va debajo.
+     --ancho-foto: lo que mide la foto entera; .69 es dónde cae, a lo ancho, el centro de la pareja. */
+  .hero{
+    min-height:690px;height:92vh;padding:76px 7vw 58px;justify-content:flex-end;
+    --alto:clamp(690px,92vh,950px);
+    --ancho-foto:max(170vw,min(300vw,var(--alto) * 1.39));
+    --velo-texto:linear-gradient(180deg,rgba(10,16,14,.3) 0%,rgba(10,16,14,.2) 40%,rgba(10,16,14,.6) 100%);
+  }
+  .hero::before{
+    background-size:var(--ancho-foto) auto;background-repeat:no-repeat;
+    background-position:calc(50vw - var(--ancho-foto) * .69) top;
+    -webkit-mask-image:linear-gradient(180deg,#000 44%,transparent 77%);mask-image:linear-gradient(180deg,#000 44%,transparent 77%);
+  }
+  .hero-copy{margin-top:0}
   .hero h1{font-size:clamp(65px,16vw,100px);letter-spacing:-3px}
   .hero-grain{right:-38%;top:30%}
   .hero-caption{left:7vw;right:7vw;font-size:7px}
