@@ -1,0 +1,7 @@
+# A GitHub solo va el album terminado (dist/), que es lo que publica Vercel.
+# Lo demas se queda en este equipo: el programa, las fotos originales,
+# la papelera, las copias y la clave del editor.
+/*
+!/.gitignore
+!/vercel.json
+!/dist
